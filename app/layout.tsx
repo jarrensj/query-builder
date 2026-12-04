@@ -19,8 +19,8 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "query builder",
-  description: "query builder",
+  title: "QueryBuilder",
+  description: "A tool to create links to help you query and search for posts.",
   icons: {
     icon: { url: "/brickBrain.svg", type: "image/svg+xml" },
   },
