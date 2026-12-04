@@ -1,14 +1,14 @@
 'use client'
 
 import { useEffect, useState } from 'react';
-import Form from './Form';
-import Form2 from './Form2';
+import BetweenUsersForm from './BetweenUsersForm';
+import KeywordsForm from './KeywordsForm';
 import MonthlyTweetForm from './MonthlyTweetForm';
 
 const tools = [
-  { id: 'keyword', label: 'Keywords', Tool: Form },
+  { id: 'keyword', label: 'Keywords', Tool: KeywordsForm },
   { id: 'monthly', label: 'Monthly', Tool: MonthlyTweetForm },
-  { id: 'between', label: 'Between users', Tool: Form2 },
+  { id: 'between', label: 'Between users', Tool: BetweenUsersForm },
 ];
 
 const ACTIVE_TOOL_KEY = 'active-tool';
