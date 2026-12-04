@@ -50,6 +50,8 @@ const BetweenUsersForm = () => {
           placeholder="jarrensj"
           autoComplete="off"
           spellCheck={false}
+          autoCapitalize="none"
+          autoCorrect="off"
         />
       </div>
       <div className="form-row">
@@ -67,6 +69,8 @@ const BetweenUsersForm = () => {
           placeholder="omakasemoney"
           autoComplete="off"
           spellCheck={false}
+          autoCapitalize="none"
+          autoCorrect="off"
         />
       </div>
       <div className="form-row">
