@@ -11,7 +11,7 @@ type Result = {
 type ResultCardProps = {
   heading?: string;
   results: Result[];
-  // Forms with a submit step increment this on each submit.
+  // Forms increment this when Return closes the on-screen keyboard.
   revealSignal?: number;
 };
 
@@ -24,12 +24,16 @@ const ResultCard = ({ heading, results, revealSignal }: ResultCardProps) => {
 
   useEffect(() => () => clearTimeout(copiedTimer.current), []);
 
-  // The result renders below the form, where an on-screen keyboard would hide it.
-  // On touch devices, close the keyboard after a submit and bring the result into view.
+  // The result renders below the form, where an on-screen keyboard would hide it. On touch devices, bring it
+  // into view once Return has closed the keyboard. Not on mount: the card first appears while someone is
+  // still typing, and scrolling then would move the field away from them.
+  const lastRevealSignal = useRef(revealSignal);
   useEffect(() => {
-    if (!revealSignal || !window.matchMedia('(pointer: coarse)').matches) return;
-    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-    cardRef.current?.scrollIntoView({ block: 'nearest' });
+    if (revealSignal === lastRevealSignal.current) return;
+    lastRevealSignal.current = revealSignal;
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      cardRef.current?.scrollIntoView({ block: 'nearest' });
+    }
   }, [revealSignal]);
 
   const copy = async (href: string) => {
