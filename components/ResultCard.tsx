@@ -17,10 +17,20 @@ type ResultCardProps = {
 
 const COPIED_LABEL_MS = 1500;
 
+const selectContents = (element: HTMLElement) => {
+  const range = document.createRange();
+  range.selectNodeContents(element);
+  const selection = window.getSelection();
+  selection?.removeAllRanges();
+  selection?.addRange(range);
+};
+
 const ResultCard = ({ heading, results, revealSignal }: ResultCardProps) => {
   const [copiedHref, setCopiedHref] = useState('');
   const copiedTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const cardRef = useRef<HTMLElement>(null);
+  const [copyFailedHref, setCopyFailedHref] = useState('');
+  const linkTexts = useRef<(HTMLElement | null)[]>([]);
 
   useEffect(() => () => clearTimeout(copiedTimer.current), []);
 
@@ -36,15 +46,33 @@ const ResultCard = ({ heading, results, revealSignal }: ResultCardProps) => {
     }
   }, [revealSignal]);
 
-  const copy = async (href: string) => {
+  const copy = async (href: string, index: number) => {
+    let copied = false;
     try {
       await navigator.clipboard.writeText(href);
+      copied = true;
     } catch {
-      return; // Clipboard unavailable or denied: leave the label as "Copy".
+      // Clipboard API unavailable or denied. Select the link and try the older copy command, which some
+      // in-app browsers still allow. If that fails too, the selection stays so the link can be copied by hand.
+      const linkText = linkTexts.current[index];
+      if (linkText) {
+        selectContents(linkText);
+        try {
+          copied = document.execCommand('copy');
+        } catch {}
+        if (copied) window.getSelection()?.removeAllRanges();
+      }
     }
-    setCopiedHref(href);
+
     clearTimeout(copiedTimer.current);
-    copiedTimer.current = setTimeout(() => setCopiedHref(''), COPIED_LABEL_MS);
+    if (copied) {
+      setCopyFailedHref('');
+      setCopiedHref(href);
+      copiedTimer.current = setTimeout(() => setCopiedHref(''), COPIED_LABEL_MS);
+    } else {
+      setCopiedHref('');
+      setCopyFailedHref(href);
+    }
   };
 
   return (
@@ -57,7 +85,13 @@ const ResultCard = ({ heading, results, revealSignal }: ResultCardProps) => {
         {results.map(({ label, href }, index) => (
           <div key={index} className="grid gap-2.5">
             {label && <p className="text-[14px] font-medium text-ink-muted">{label}</p>}
-            <code className="block break-all font-mono text-[12.5px] leading-[1.6] text-ink-muted">
+            {/* A click or tap selects the whole link, for copying by hand. */}
+            <code
+              ref={(element) => {
+                linkTexts.current[index] = element;
+              }}
+              className="block select-all break-all font-mono text-[12.5px] leading-[1.6] text-ink-muted"
+            >
               {href}
             </code>
             <div className="flex flex-wrap gap-2.5">
@@ -69,9 +103,14 @@ const ResultCard = ({ heading, results, revealSignal }: ResultCardProps) => {
               >
                 Open on X
               </a>
-              <button type="button" onClick={() => copy(href)} className="button-secondary">
+              <button type="button" onClick={() => copy(href, index)} className="button-secondary">
                 {copiedHref === href ? 'Copied' : 'Copy link'}
               </button>
+              {/* Always rendered, so screen readers announce the message when it appears. It clears once the
+                  link changes or a copy works. */}
+              <p role="status" className="self-center text-[13px] text-ink">
+                {copyFailedHref === href && 'Couldn’t copy. The link above is selected, so you can copy it yourself.'}
+              </p>
             </div>
           </div>
         ))}
