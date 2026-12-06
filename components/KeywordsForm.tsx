@@ -71,6 +71,8 @@ const KeywordsForm = () => {
           placeholder="jarrensj"
           autoComplete="off"
           spellCheck={false}
+          autoCapitalize="none"
+          autoCorrect="off"
         />
       </div>
       <div className="form-row">

@@ -114,6 +114,8 @@ const MonthlyTweetForm = () => {
           placeholder="jarrensj"
           autoComplete="off"
           spellCheck={false}
+          autoCapitalize="none"
+          autoCorrect="off"
         />
       </div>
 
