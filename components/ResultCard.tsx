@@ -19,7 +19,7 @@ const COPIED_LABEL_MS = 1500;
 
 const ResultCard = ({ heading, results, revealSignal }: ResultCardProps) => {
   const [copiedHref, setCopiedHref] = useState('');
-  const copiedTimer = useRef<ReturnType<typeof setTimeout>>();
+  const copiedTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const cardRef = useRef<HTMLElement>(null);
 
   useEffect(() => () => clearTimeout(copiedTimer.current), []);

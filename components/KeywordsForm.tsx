@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import cleanHandle from '../lib/cleanHandle';
 import ResultCard from './ResultCard';
 
-const Form = () => {
+const KeywordsForm = () => {
   const [handle, setHandle] = useState('');
   const [keywords, setKeywords] = useState(''); // all required keywords that must be found in the tweet
   const [revealCount, setRevealCount] = useState(0);
@@ -71,6 +71,8 @@ const Form = () => {
           placeholder="jarrensj"
           autoComplete="off"
           spellCheck={false}
+          autoCapitalize="none"
+          autoCorrect="off"
         />
       </div>
       <div className="form-row">
@@ -99,4 +101,4 @@ const Form = () => {
   );
 };
 
-export default Form;
+export default KeywordsForm;

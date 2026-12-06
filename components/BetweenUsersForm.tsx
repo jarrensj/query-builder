@@ -7,7 +7,7 @@ import ResultCard from './ResultCard';
 const buildSearchUrl = (from: string, to: string) =>
   `https://x.com/search?q=(from%3A${encodeURIComponent(from)})%20(to%3A${encodeURIComponent(to)})&src=typed_query`;
 
-const Form2 = () => {
+const BetweenUsersForm = () => {
   const [user1, setUser1] = useState('');
   const [user2, setUser2] = useState('');
   const [bothDirections, setBothDirections] = useState(false);
@@ -50,6 +50,8 @@ const Form2 = () => {
           placeholder="jarrensj"
           autoComplete="off"
           spellCheck={false}
+          autoCapitalize="none"
+          autoCorrect="off"
         />
       </div>
       <div className="form-row">
@@ -67,6 +69,8 @@ const Form2 = () => {
           placeholder="omakasemoney"
           autoComplete="off"
           spellCheck={false}
+          autoCapitalize="none"
+          autoCorrect="off"
         />
       </div>
       <div className="form-row">
@@ -90,4 +94,4 @@ const Form2 = () => {
   );
 };
 
-export default Form2;
+export default BetweenUsersForm;
